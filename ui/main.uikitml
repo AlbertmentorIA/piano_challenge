@@ -1,0 +1,144 @@
+<!-- Panell principal de Piano Challenge. -->
+<style>
+  .root { flex-direction: column; width: 820px; }
+  .screen { flex-direction: column; gap: 8px; padding: 24px; }
+  .item { justify-content: space-between; width: 772px; }
+  .name { font-size: 21px; font-weight: 700; }
+  .info { font-size: 17px; }
+  .big { color: #ffd54a; font-size: 44px; font-weight: 700; }
+
+  .eyebrow { color: #a78bff; font-size: 16px; font-weight: 700; letter-spacing: 1.6px; }
+  .heading { color: #ffffff; font-size: 32px; font-weight: 700; line-height: 38px; }
+  .body { color: #d9dcf0; font-size: 20px; line-height: 27px; }
+  .small { color: #b9bdd8; font-size: 17px; line-height: 23px; }
+  .box { flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; padding-right: 14px; border-radius: 14px; background-color: #1d2040; }
+  .row { flex-direction: row; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .wide { justify-content: space-between; }
+
+</style>
+<Panel id="root" class="root">
+  <div id="screen-menu" class="screen">
+    <span class="eyebrow">PIANO CHALLENGE</span>
+    <span class="heading">El repte de convertir-te en pianista</span>
+    <span id="menu-sub" class="body">-</span>
+    <Button id="m-learn" class="item"><ButtonLabel><span class="name">Aprendre a tocar</span></ButtonLabel><ButtonLabel><span class="info">tutorials per conèixer el piano i les notes</span></ButtonLabel></Button>
+    <Button id="m-challenge" class="item"><ButtonLabel><span class="name">Mode repte</span></ButtonLabel><ButtonLabel><span class="info">supera els cinc nivells progressius</span></ButtonLabel></Button>
+    <Button id="m-songs" class="item"><ButtonLabel><span class="name">Mode cançons</span></ButtonLabel><ButtonLabel><span class="info">tria lliurement una cançó de la biblioteca</span></ButtonLabel></Button>
+    <Button id="m-practice" class="item"><ButtonLabel><span class="name">Mode pràctica</span></ButtonLabel><ButtonLabel><span class="info">toca sense puntuació: les notes t'esperen</span></ButtonLabel></Button>
+    <Button id="m-stats" class="item"><ButtonLabel><span class="name">Les meves estadístiques</span></ButtonLabel><ButtonLabel><span class="info">progrés, medalles i rànquing</span></ButtonLabel></Button>
+    <div class="row">
+      <span class="small">Dificultat:</span>
+      <Button id="d-0"><ButtonLabel><span id="d-0-l">Fàcil</span></ButtonLabel></Button> <Button id="d-1"><ButtonLabel><span id="d-1-l">Mitjà</span></ButtonLabel></Button> <Button id="d-2"><ButtonLabel><span id="d-2-l">Difícil</span></ButtonLabel></Button> <Button id="d-3"><ButtonLabel><span id="d-3-l">Expert</span></ButtonLabel></Button>
+    </div>
+    <div class="row">
+      <Button id="o-labels"><ButtonIcon><Tag></Tag></ButtonIcon><ButtonLabel><span id="o-labels-l">Noms de les notes</span></ButtonLabel></Button>
+      <Button id="o-scene"><ButtonIcon><Theater></Theater></ButtonIcon><ButtonLabel><span id="o-scene-l">Escenari</span></ButtonLabel></Button>
+      <Button id="o-skin"><ButtonIcon><Palette></Palette></ButtonIcon><ButtonLabel><span id="o-skin-l">Piano</span></ButtonLabel></Button>
+    </div>
+    <div class="row">
+      <Button id="o-down"><ButtonIcon><ArrowDown></ArrowDown></ButtonIcon><ButtonLabel>Piano més baix</ButtonLabel></Button>
+      <Button id="o-up"><ButtonIcon><ArrowUp></ArrowUp></ButtonIcon><ButtonLabel>Piano més alt</ButtonLabel></Button>
+      <Button id="xr-button"><ButtonIcon><RectangleGoggles></RectangleGoggles></ButtonIcon><ButtonLabel>Entra a la realitat virtual</ButtonLabel></Button>
+      <Button id="exit-button" style="display: none"><ButtonIcon><LogIn></LogIn></ButtonIcon><ButtonLabel>Torna al navegador</ButtonLabel></Button>
+    </div>
+    <span id="menu-help" class="small">-</span>
+  </div>
+
+  <div id="screen-list" class="screen" style="display: none">
+    <span id="list-eyebrow" class="eyebrow">-</span>
+    <span id="list-title" class="heading">-</span>
+    <span id="list-desc" class="body">-</span>
+    <Button id="it-0" class="item"><ButtonLabel><span id="it-0-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-0-b" class="info">-</span></ButtonLabel></Button>
+    <Button id="it-1" class="item"><ButtonLabel><span id="it-1-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-1-b" class="info">-</span></ButtonLabel></Button>
+    <Button id="it-2" class="item"><ButtonLabel><span id="it-2-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-2-b" class="info">-</span></ButtonLabel></Button>
+    <Button id="it-3" class="item"><ButtonLabel><span id="it-3-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-3-b" class="info">-</span></ButtonLabel></Button>
+    <Button id="it-4" class="item"><ButtonLabel><span id="it-4-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-4-b" class="info">-</span></ButtonLabel></Button>
+    <Button id="it-5" class="item"><ButtonLabel><span id="it-5-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-5-b" class="info">-</span></ButtonLabel></Button>
+    <Button id="it-6" class="item"><ButtonLabel><span id="it-6-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-6-b" class="info">-</span></ButtonLabel></Button>
+    <Button id="it-7" class="item"><ButtonLabel><span id="it-7-a" class="name">-</span></ButtonLabel><ButtonLabel><span id="it-7-b" class="info">-</span></ButtonLabel></Button>
+    <div class="row">
+      <Button id="list-back"><ButtonIcon><ArrowLeft></ArrowLeft></ButtonIcon><ButtonLabel>Torna</ButtonLabel></Button>
+      <Button id="list-prev"><ButtonIcon><ChevronLeft></ChevronLeft></ButtonIcon><ButtonLabel>Anteriors</ButtonLabel></Button>
+      <Button id="list-next"><ButtonIcon><ChevronRight></ChevronRight></ButtonIcon><ButtonLabel>Següents</ButtonLabel></Button>
+    </div>
+  </div>
+
+  <div id="screen-setup" class="screen" style="display: none">
+    <span id="set-eyebrow" class="eyebrow">-</span>
+    <span id="set-title" class="heading">-</span>
+    <span id="set-author" class="small">-</span>
+    <div class="box">
+      <span id="set-desc" class="body">-</span>
+      <span id="set-tip" class="small">-</span>
+    </div>
+    <div id="set-hands" class="row">
+      <span class="small">Mans:</span>
+      <Button id="h-R"><ButtonLabel><span id="h-R-l">Mà dreta</span></ButtonLabel></Button> <Button id="h-L"><ButtonLabel><span id="h-L-l">Mà esquerra</span></ButtonLabel></Button> <Button id="h-B"><ButtonLabel><span id="h-B-l">Dues mans</span></ButtonLabel></Button>
+    </div>
+    <div id="set-diff" class="row">
+      <span class="small">Dificultat:</span>
+      <Button id="sd-0"><ButtonLabel><span id="sd-0-l">Fàcil</span></ButtonLabel></Button> <Button id="sd-1"><ButtonLabel><span id="sd-1-l">Mitjà</span></ButtonLabel></Button> <Button id="sd-2"><ButtonLabel><span id="sd-2-l">Difícil</span></ButtonLabel></Button> <Button id="sd-3"><ButtonLabel><span id="sd-3-l">Expert</span></ButtonLabel></Button>
+    </div>
+    <div id="set-tempo-row" class="row">
+      <Button id="set-wait"><ButtonIcon><Hourglass></Hourglass></ButtonIcon><ButtonLabel><span id="set-wait-l">Les notes m'esperen</span></ButtonLabel></Button>
+      <Button id="set-slower"><ButtonIcon><Minus></Minus></ButtonIcon><ButtonLabel>Més lent</ButtonLabel></Button>
+      <span id="set-tempo" class="body">100%</span>
+      <Button id="set-faster"><ButtonIcon><Plus></Plus></ButtonIcon><ButtonLabel>Més ràpid</ButtonLabel></Button>
+    </div>
+    <div class="row">
+      <Button id="set-back"><ButtonIcon><ArrowLeft></ArrowLeft></ButtonIcon><ButtonLabel>Torna</ButtonLabel></Button>
+      <Button id="set-prac-R"><ButtonIcon><Hand></Hand></ButtonIcon><ButtonLabel>Practica la mà dreta</ButtonLabel></Button>
+      <Button id="set-prac-L"><ButtonIcon><Hand></Hand></ButtonIcon><ButtonLabel>Practica la mà esquerra</ButtonLabel></Button>
+      <Button id="set-play"><ButtonIcon><Play></Play></ButtonIcon><ButtonLabel>Juga!</ButtonLabel></Button>
+    </div>
+  </div>
+
+  <div id="screen-results" class="screen" style="display: none">
+    <span id="r-eyebrow" class="eyebrow">RESULTATS</span>
+    <span id="r-title" class="heading">-</span>
+    <span id="r-stars" class="big">-</span>
+    <div class="box">
+      <span id="r-l1" class="body">-</span>
+      <span id="r-l2" class="body">-</span>
+      <span id="r-l3" class="body">-</span>
+      <span id="r-l4" class="body">-</span>
+      <span id="r-l5" class="body">-</span>
+      <span id="r-l6" class="body">-</span>
+      <span id="r-l7" class="body">-</span>
+    </div>
+    <div class="box">
+      <span id="r-reco" class="body">-</span>
+      <span id="r-medals" class="small">-</span>
+    </div>
+    <div class="row">
+      <Button id="r-retry"><ButtonIcon><RotateCcw></RotateCcw></ButtonIcon><ButtonLabel>Torna-ho a provar</ButtonLabel></Button>
+      <Button id="r-next"><ButtonIcon><ArrowRight></ArrowRight></ButtonIcon><ButtonLabel><span id="r-next-l">Següent</span></ButtonLabel></Button>
+      <Button id="r-menu"><ButtonIcon><House></House></ButtonIcon><ButtonLabel>Menú</ButtonLabel></Button>
+    </div>
+  </div>
+
+  <div id="screen-stats" class="screen" style="display: none">
+    <span class="eyebrow">LES MEVES ESTADÍSTIQUES</span>
+    <span id="st-title" class="heading">-</span>
+    <div class="box">
+      <span id="st-l1" class="small">-</span>
+      <span id="st-l2" class="small">-</span>
+      <span id="st-l3" class="small">-</span>
+      <span id="st-l4" class="small">-</span>
+      <span id="st-l5" class="small">-</span>
+      <span id="st-l6" class="small">-</span>
+      <span id="st-l7" class="small">-</span>
+      <span id="st-l8" class="small">-</span>
+      <span id="st-l9" class="small">-</span>
+      <span id="st-l10" class="small">-</span>
+      <span id="st-l11" class="small">-</span>
+      <span id="st-l12" class="small">-</span>
+      <span id="st-l13" class="small">-</span>
+      <span id="st-l14" class="small">-</span>
+    </div>
+    <div class="row">
+      <Button id="st-back"><ButtonIcon><ArrowLeft></ArrowLeft></ButtonIcon><ButtonLabel>Torna</ButtonLabel></Button>
+      <Button id="st-reset"><ButtonIcon><Trash2></Trash2></ButtonIcon><ButtonLabel><span id="st-reset-l">Esborra el progrés</span></ButtonLabel></Button>
+    </div>
+  </div>
+</Panel>

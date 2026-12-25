@@ -1,0 +1,30 @@
+<!-- Panell lateral durant la partida. -->
+<style>
+  .root { flex-direction: column; width: 420px; }
+  .content { flex-direction: column; gap: 8px; padding: 22px; }
+
+  .eyebrow { color: #a78bff; font-size: 16px; font-weight: 700; letter-spacing: 1.6px; }
+  .heading { color: #ffffff; font-size: 32px; font-weight: 700; line-height: 38px; }
+  .body { color: #d9dcf0; font-size: 20px; line-height: 27px; }
+  .small { color: #b9bdd8; font-size: 17px; line-height: 23px; }
+  .box { flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; padding-right: 14px; border-radius: 14px; background-color: #1d2040; }
+  .row { flex-direction: row; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .wide { justify-content: space-between; }
+
+</style>
+<Panel id="root" class="root">
+  <div class="content">
+    <span id="p-eyebrow" class="eyebrow">-</span>
+    <span id="p-title" class="heading">-</span>
+    <span id="p-info" class="small">-</span>
+    <div class="row">
+      <Button id="p-pause"><ButtonIcon><Pause></Pause></ButtonIcon><ButtonLabel><span id="p-pause-l">Pausa</span></ButtonLabel></Button>
+      <Button id="p-restart"><ButtonIcon><RotateCcw></RotateCcw></ButtonIcon><ButtonLabel>Reinicia</ButtonLabel></Button>
+    </div>
+    <div class="row">
+      <Button id="p-labels"><ButtonIcon><Tag></Tag></ButtonIcon><ButtonLabel><span id="p-labels-l">Noms</span></ButtonLabel></Button>
+      <Button id="p-exit"><ButtonIcon><X></X></ButtonIcon><ButtonLabel>Surt</ButtonLabel></Button>
+    </div>
+    <span id="p-help" class="small">-</span>
+  </div>
+</Panel>

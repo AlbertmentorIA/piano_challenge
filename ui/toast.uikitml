@@ -1,0 +1,22 @@
+<!-- Avís de felicitació. -->
+<style>
+  .root { flex-direction: column; width: 560px; }
+  .content { flex-direction: column; gap: 6px; padding: 24px; align-items: center; }
+  .title { color: #ffd54a; font-size: 34px; font-weight: 700; }
+
+  .eyebrow { color: #a78bff; font-size: 16px; font-weight: 700; letter-spacing: 1.6px; }
+  .heading { color: #ffffff; font-size: 32px; font-weight: 700; line-height: 38px; }
+  .body { color: #d9dcf0; font-size: 20px; line-height: 27px; }
+  .small { color: #b9bdd8; font-size: 17px; line-height: 23px; }
+  .box { flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; padding-right: 14px; border-radius: 14px; background-color: #1d2040; }
+  .row { flex-direction: row; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .wide { justify-content: space-between; }
+
+</style>
+<Panel id="root" class="root">
+  <div class="content">
+    <span id="toast-eyebrow" class="eyebrow">NOVA MEDALLA</span>
+    <span id="toast-title" class="title">-</span>
+    <span id="toast-text" class="body">-</span>
+  </div>
+</Panel>
